@@ -1,0 +1,130 @@
+---
+title: Getting Started with Val
+description: Set up your Val account and create your first documentation space in just a few minutes.
+---
+
+## Prerequisites
+
+Before you begin, ensure you have:
+
+- A modern web browser like Chrome, Firefox, or Safari
+- An email address for account verification
+- Optional: A GitHub account for repository integration
+
+<Callout kind="info">
+  No credit card required for the free tier. Upgrade anytime from your dashboard.
+</Callout>
+
+## Sign Up and Log In
+
+Follow these steps to create your Val account and access the dashboard.
+
+<Steps>
+  <Step title="Visit Val" icon="globe">
+    Open your browser and navigate to [https://app.val.com](https://app.val.com).
+  </Step>
+  <Step title="Create Account" icon="user-plus">
+    Click **Sign Up** and enter your email, password, and name. Verify your email via the confirmation link sent to your inbox.
+  </Step>
+  <Step title="Log In" icon="log-in">
+    Return to [https://app.val.com](https://app.val.com) and sign in with your credentials. You'll land on the main dashboard.
+  </Step>
+</Steps>
+
+## Create Your First Documentation Space
+
+Documentation spaces organize your project's docs. Create one in seconds.
+
+<Steps>
+  <Step title="New Space" icon="plus">
+    From the dashboard, click **New Space** in the top-right corner.
+  </Step>
+  <Step title="Configure Space" icon="settings">
+    Enter a name like `My Project Docs`, select visibility (`Public` or `Private`), and add a description.
+  </Step>
+  <Step title="Publish" icon="check-circle">
+    Click **Create**. Your space appears in the sidebar. Visit its URL to preview.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Use spaces to group docs by project, team, or version. Link multiple spaces for a docs hub.
+</Callout>
+
+## Add Your First Document
+
+Add content via Markdown, file upload, or Git sync. Choose your method below.
+
+<Tabs>
+  <Tab title="Markdown Editor" icon="edit-3">
+    In your space, click **New Document**. Use the built-in editor to write Markdown.
+
+````markdown
+# Welcome to My Docs
+
+This is your first document.
+
+## Features
+
+- Easy editing
+- Live preview
+````
+
+    Click **Publish** to make it live.
+  </Tab>
+  <Tab title="File Upload" icon="upload">
+    Drag and drop `.md` files into your space or use **Upload Files**. Val auto-generates the structure.
+  </Tab>
+  <Tab title="GitHub Sync" icon="github">
+    Connect a repo: **Integrations > GitHub**. Sync branches to auto-publish docs.
+  </Tab>
+</Tabs>
+
+## Basic Interface Tour
+
+Explore key areas of the Val dashboard.
+
+<Columns cols={3}>
+  <Card title="Sidebar" icon="menu">
+    Navigate spaces, docs, and settings. Pin favorites for quick access.
+  </Card>
+  <Card title="Editor" icon="edit">
+    Real-time Markdown with preview, syntax highlighting, and version history.
+  </Card>
+  <Card title="Preview" icon="eye">
+    Live site preview with search, themes, and custom domains.
+  </Card>
+</Columns>
+
+## Next Steps
+
+<CodeGroup tabs="CLI,API">
+```bash
+# Install Val CLI
+npm install -g @val/cli
+
+# Login
+val login
+
+# Create space from CLI
+val space create my-space --public
+```
+```javascript
+// API example
+const response = await fetch('https://api.val.com/v1/spaces', {
+  method: 'POST',
+  headers: {
+    'Authorization': 'Bearer YOUR_API_KEY',
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    name: 'My Space',
+    public: true
+  })
+});
+```
+</CodeGroup>
+
+<Callout kind="success">
+  Congrats! You've set up Val. Explore [advanced editing](/quickstart#interface-tour) or check the [changelog](/changelog) for updates.
+</Callout>

@@ -1,0 +1,130 @@
+---
+title: Core Features of Val
+description: Explore the essential tools in Val for organizing, editing, and collaborating on project documentation.
+---
+
+## Overview
+
+Val provides powerful tools to streamline your documentation workflow. You create, organize, search, and share docs efficiently within a single workspace. Key features include intuitive editing, flexible folder structures, fast search, and versatile export options.
+
+<Columns cols={2}>
+  <Card title="Document Creation & Editing" icon="edit-3" href="#document-creation">
+    Build rich docs with real-time previews and version history.
+  </Card>
+  <Card title="Project Organization" icon="folder" href="#project-organization">
+    Structure your projects with nested folders and tags.
+  </Card>
+  <Card title="Search & Navigation" icon="search" href="#search-navigation">
+    Find content instantly across your entire workspace.
+  </Card>
+  <Card title="Export & Sharing" icon="share-2" href="#export-sharing">
+    Publish docs in multiple formats or share securely.
+  </Card>
+</Columns>
+
+## Document Creation and Editing Workflows
+
+Start new documents directly from the dashboard. You select a template, add content using the visual editor, and preview changes live.
+
+<Steps>
+  <Step title="Create New Document" icon="plus">
+    Click the `+ New Doc` button. Choose from templates like API Reference or Guide.
+  </Step>
+  <Step title="Edit Content" icon="edit">
+    Use Markdown, rich text, or MDX. Insert components like `<Callout>` or `<Tabs>` seamlessly.
+  </Step>
+  <Step title="Preview and Publish" icon="eye">
+    Toggle preview mode. Save and publish with one click.
+  </Step>
+</Steps>
+
+For advanced editing, integrate code snippets:
+
+<CodeGroup tabs="Markdown,MDX">
+  ```markdown
+  # Welcome to Val
+
+  This is your **documentation space**.
+
+  > Tip: Use blockquotes for notes.
+  ```
+  ```jsx
+  import { Callout } from '@val/components';
+
+  <Callout kind="info">
+    Welcome to your Val documentation space.
+  </Callout>
+  ```
+</CodeGroup>
+
+<Callout kind="tip">
+  Enable autosave to never lose changes. Version history tracks every edit.
+</Callout>
+
+## Project Organization and Folder Structures
+
+Organize docs into projects with nested folders. Tag files for cross-project access. You drag and drop to restructure effortlessly.
+
+| Structure Type | Description | Use Case |
+| -------------- | ----------- | -------- |
+| Flat Folders | Simple lists | Small teams |
+| Nested Folders | Hierarchical | Large docs |
+| Tags | Cross-folder links | Reusable content |
+
+<Expandable title="Advanced Folder Tips" default-open="false">
+
+Create custom views:
+
+````javascript
+// In settings.json
+{
+  "views": [
+    { "name": "API Docs", "folders": ["api/v1", "api/v2"] },
+    { "name": "Guides", "tags": ["guide", "tutorial"] }
+  ]
+}
+````
+
+</Expandable>
+
+## Search and Navigation Capabilities
+
+Val's search indexes all content instantly. Filter by folder, tag, or type. Keyboard shortcuts speed up navigation.
+
+```mermaid
+graph TD
+    A[Type Query] --> B[Full-Text Search]
+    B --> C[Filter: Folder/Tag/Type]
+    C --> D[Results with Snippets]
+    D --> E[Navigate or Open]
+```
+
+<Tabs>
+  <Tab title="Global Search" icon="globe">
+    Press <kbd>Cmd</kbd>+<kbd>K</kbd> to search workspace-wide.
+  </Tab>
+  <Tab title="Folder Search" icon="folder">
+    Scope to current project for focused results.
+  </Tab>
+</Tabs>
+
+## Export and Sharing Options
+
+Export docs as PDF, HTML, or Markdown ZIP. Share via public links with permissions.
+
+<Tabs>
+  <Tab title="Export Formats" icon="download">
+    | Format | Quality | Size |
+    |--------|---------|------|
+    | PDF    | High    | Large |
+    | HTML   | Interactive | Medium |
+    | MD ZIP | Editable | Small |
+  </Tab>
+  <Tab title="Sharing" icon="share">
+    Generate links with read/write access. Embed in sites using `<iframe src="https://docs.val.com/project/embed">`.
+  </Tab>
+</Tabs>
+
+<Callout kind="success">
+  Start with a new project today. Organize your docs and collaborate seamlessly.
+</Callout>

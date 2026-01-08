@@ -1,0 +1,147 @@
+---
+title: Key Concepts in Val
+description: Understand the foundational elements of Val's documentation management system to use it effectively.
+---
+
+## Overview
+
+Val organizes your documentation into structured environments that support teams of any size. You manage content through **documentation spaces**, which act as centralized hubs for related documents. Within spaces, you create **projects** for specific initiatives. This separation enables clear organization, version control, and collaborative workflows.
+
+Key concepts include distinguishing spaces from projects, tracking version history, managing permissions and roles, and integrating with external tools. Master these to build scalable documentation systems.
+
+<Columns cols={3}>
+  <Card title="Spaces vs Projects" icon="layers" href="#spaces-vs-projects">
+    Learn how to structure your content hierarchy.
+  </Card>
+  <Card title="Version History" icon="git-branch" href="#version-history">
+    Track changes and roll back with confidence.
+  </Card>
+  <Card title="Permissions & Roles" icon="shield" href="#permissions">
+    Control access across your team.
+  </Card>
+</Columns>
+
+## Documentation Spaces vs Projects
+
+Use documentation spaces as top-level containers for broad topics, like product suites or departments. Projects live inside spaces and focus on granular deliverables, such as release notes or API references.
+
+<Tabs>
+  <Tab title="Spaces" icon="folder">
+    Spaces provide isolation and global settings. Create one per major area.
+
+    ```yaml
+    # Example space configuration
+    name: "Product Docs"
+    description: "Official documentation for Val"
+    settings:
+      versionControl: true
+      collaboration: team
+    ```
+
+    <Callout kind="tip">
+      Limit spaces to 5-10 per organization to avoid fragmentation.
+    </Callout>
+  </Tab>
+  <Tab title="Projects" icon="package">
+    Projects inherit space settings but add project-specific features like custom workflows.
+
+    ```yaml
+    # Example project within a space
+    spaceId: "prod-docs-space"
+    name: "API Reference"
+    features:
+      - search
+      - versioning
+      - integrations
+    ```
+  </Tab>
+</Tabs>
+
+## Version History and Updates
+
+Val automatically tracks every change with a full version history. You review diffs, restore previous versions, or branch for experiments.
+
+<Steps>
+  <Step title="View History" icon="history">
+    Navigate to any document and select the history tab.
+  </Step>
+  <Step title="Compare Versions" icon="git-compare">
+    Select two versions to see inline diffs.
+  </Step>
+  <Step title="Restore Version" icon="refresh-cw">
+    Click restore to revert changes instantly.
+  </Step>
+</Steps>
+
+```javascript
+// API to fetch version history
+const response = await fetch('https://api.example.com/v1/docs/{docId}/history', {
+  headers: {
+    Authorization: `Bearer ${YOUR_API_KEY}`
+  }
+});
+const history = await response.json();
+```
+
+## Collaboration Permissions and Roles
+
+Define roles to control who can edit, review, or view content. Assign permissions at space or project levels.
+
+<ExpandableGroup>
+  <Expandable title="Admin Role" default-open="true">
+    Full access: create, edit, delete, manage users.
+
+    | Permission | Allowed |
+    |------------|---------|
+    | Edit Content | Yes |
+    | Manage Users | Yes |
+    | Delete Spaces | Yes |
+  </Expandable>
+  <Expandable title="Editor Role">
+    Edit and publish content, but no user management.
+
+    Use for content writers.
+  </Expandable>
+  <Expandable title="Viewer Role">
+    Read-only access.
+
+    Ideal for external reviewers.
+  </Expandable>
+</ExpandableGroup>
+
+<Callout kind="alert">
+  Always apply the principle of least privilege. Review permissions quarterly.
+</Callout>
+
+## Integration with External Tools
+
+Connect Val to GitHub, Slack, or CI/CD pipelines for seamless workflows.
+
+<CodeGroup tabs="GitHub,Slack">
+  ```yaml
+  # GitHub integration config
+  provider: github
+  repo: "your-org/val-docs"
+  branch: main
+  webhookSecret: YOUR_WEBHOOK_SECRET
+  ```
+  ```yaml
+  # Slack integration
+  provider: slack
+  channel: "#docs-updates"
+  botToken: YOUR_SLACK_TOKEN
+  events:
+    - publish
+    - update
+  ```
+</CodeGroup>
+
+```mermaid
+graph TD
+    A[Val Docs] --> B[GitHub Webhook]
+    B --> C[Auto-sync changes]
+    A --> D[Slack Notification]
+    D --> E[Team alerted]
+```
+
+These concepts form the foundation. Start with [Quickstart](/quickstart) to apply them hands-on.

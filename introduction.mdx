@@ -1,0 +1,105 @@
+---
+title: Introduction to Val
+description: Discover Val, your default documentation space for organizing and managing project documentation efficiently.
+---
+
+## Overview
+
+Val provides a centralized space to organize, edit, and manage all your project documentation. You create custom spaces for different projects, write in familiar Markdown with MDX support, and collaborate seamlessly with your team. Benefit from version history, powerful search, and seamless integrations to streamline your documentation workflow.
+
+## Key Features
+
+Val stands out with intuitive tools designed for efficient documentation management.
+
+<Columns cols={3}>
+  <Card title="Custom Spaces" icon="folder" href="/spaces">
+    Organize documentation into dedicated spaces for each project or team. Keep everything structured and accessible.
+  </Card>
+  <Card title="MDX Editor" icon="edit-3" href="/editor">
+    Write rich documentation using Markdown enhanced with interactive components like tabs and code groups.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="/versions">
+    Track changes with full Git integration. Roll back to any version effortlessly.
+  </Card>
+  <Card title="Advanced Search" icon="search" href="/search">
+    Find content instantly across spaces with full-text search and filters.
+  </Card>
+</Columns>
+
+## Quick Start
+
+Get up and running with Val in minutes.
+
+<Steps>
+  <Step title="Create Your Space" icon="plus">
+    Sign up at `https://app.val.com` and create a new documentation space for your project.
+  </Step>
+  <Step title="Add Your First Page" icon="file-plus">
+    Click **New Page** and start writing in the MDX editor. Use headings, lists, and components.
+  </Step>
+  <Step title="Publish and Share" icon="globe">
+    Preview your docs, then publish. Share the public URL or invite collaborators.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Explore the <Card title="Quickstart Guide" icon="zap" href="/quickstart" /> for detailed setup instructions.
+</Callout>
+
+## Customize with Brand Guidelines
+
+Tailor Val's appearance to match your brand. The default brand color is `#3B82F6` (a vibrant blue).
+
+<Tabs>
+  <Tab title="CSS Variables" icon="code">
+    Override styles in your space settings.
+
+    <CodeGroup tabs="CSS,SCSS">
+```css
+:root {
+  --brand-color: #3B82F6;
+  --brand-text: #FFFFFF;
+}
+
+.button {
+  background-color: var(--brand-color);
+  color: var(--brand-text);
+}
+```
+```scss
+:root {
+  $brand-color: #3B82F6;
+  --brand-color: $brand-color;
+  --brand-text: #FFFFFF;
+
+  .button {
+    background-color: var(--brand-color);
+    color: var(--brand-text);
+  }
+}
+```
+    </CodeGroup>
+  </Tab>
+  <Tab title="Logo Upload" icon="image">
+    Upload your logo via space settings. Recommended size: `300x60px`, PNG or SVG format.
+
+    Ensure your logo contrasts well against the `#3B82F6` background for optimal visibility.
+  </Tab>
+</Tabs>
+
+## Next Steps
+
+Dive deeper into Val's capabilities.
+
+<Columns cols={2}>
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Secure your spaces with API keys and OAuth.
+  </Card>
+  <Card title="Advanced Configuration" icon="settings" href="/configuration">
+    Fine-tune editors, integrations, and workflows.
+  </Card>
+</Columns>
+
+<Expandable title="Need Help?" default-open="true">
+  Visit our [Help Center](/help-center) or contact support at `support@val.com`. Join the community on GitHub for templates and contributions.
+</Expandable>
